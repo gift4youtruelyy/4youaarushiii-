@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Place for Aaru ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f8dce5;
+  --rose: #c77b98;
+  --dark: #694b5a;
+  --cream: #fff9f7;
+  --light: #fff0f5;
+  --lavender: #eee8f7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: linear-gradient(140deg,#fff8f6,#fceaf1,#f3edf9);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff9f5e8;
+  backdrop-filter: blur(12px);
+  padding: 17px 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid #ffffff;
+}
+
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--rose); }
+
+section {
+  max-width: 850px;
+  margin: auto;
+  padding: 85px 22px;
+  text-align: center;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1,h2,h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(43px,8vw,75px);
+  margin: 20px 0;
+  color: #aa6b85;
+}
+
+h2 {
+  font-size: clamp(30px,5vw,43px);
+  margin-bottom: 17px;
+  color: #aa6b85;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.subtitle {
+  max-width: 480px;
+  margin: 15px auto 25px;
+  color: #8e7180;
+}
+
+.flower {
+  font-size: 65px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+button {
+  border: none;
+  padding: 14px 23px;
+  border-radius: 30px;
+  background: var(--rose);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+  margin: 6px;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #c77b9840;
+}
+
+.card {
+  background: #ffffffc9;
+  border: 1px solid white;
+  border-radius: 25px;
+  padding: 30px 25px;
+  margin: 20px auto;
+  box-shadow: 0 10px 35px #b58b9b13;
+  max-width: 650px;
+}
+
+.small-title {
+  color: #bd829b;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.message {
+  font-family: 'Playfair Display',serif;
+  font-size: 24px;
+  line-height: 1.6;
+  min-height: 95px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.moods button {
+  background: #f6e5ec;
+  color: #815c70;
+}
+
+.mood-result {
+  margin-top: 20px;
+  font-family: 'Playfair Display',serif;
+  font-size: 21px;
+  line-height: 1.7;
+}
+
+.bucket {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.task {
+  padding: 16px;
+  border-radius: 15px;
+  background: #fff5f8;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.task input {
+  accent-color: var(--rose);
+  margin-right: 9px;
+}
+
+.task:has(input:checked) span {
+  text-decoration: line-through;
+  opacity: .55;
+}
+
+.letter {
+  text-align: left;
+  line-height: 2;
+  white-space: pre-line;
+  font-size: 15px;
+  animation: appear .8s ease;
+}
+
+.hidden { display: none; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.final {
+  background: linear-gradient(140deg,#f8dce5,#f4e9f7);
+  border-radius: 30px;
+  padding: 45px 20px;
+  margin-top: 35px;
+}
+
+.final h2 { font-size: 34px; }
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #a78a99;
+  font-size: 13px;
+}
+
+/* Floating decorations */
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .6;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .7; }
+  100% { transform: translateY(-110vh) rotate(300deg); opacity: 0; }
+}
+
+@media(max-width:500px) {
+  nav { gap: 12px; }
+  nav a { font-size: 11px; }
+  section { padding: 65px 17px; }
+  .card { padding: 24px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#messages">Little notes</a>
+  <a href="#mood">Your feelings</a>
+  <a href="#selflove">Self love</a>
+  <a href="#bucket">Adventures</a>
+  <a href="#letter">A letter</a>
+</nav>
+
+<!-- WELCOME -->
+
+<section class="hero" id="home">
+
+  <div class="flower">🌷</div>
+
+  <p class="small-title">A little corner of happiness</p>
+
+  <h1>Hey, Aaru ♡</h1>
+
+  <p class="subtitle">
+    I made this little place for you.
+    Nothing extraordinary, just a few words,
+    little surprises and some reminders
+    that I hope make you smile.
+  </p>
+
+  <button onclick="goTo('messages')">
+    Come inside, Aaru ✨
+  </button>
+
+  <p style="margin-top:35px;font-size:12px;color:#b895a5">
+    Made with a little care, just for you.
+  </p>
+
+</section>
+
+<!-- RANDOM MESSAGES -->
+
+<section id="messages">
+
+  <p class="small-title">A little something for you</p>
+  <h2>Whenever you need a smile 💗</h2>
+
+  <div class="card">
+    <div class="message" id="daily">
+      You deserve good things, Aaru.
+      Even on the days you forget that.
+    </div>
+
+    <button onclick="newMessage()">
+      Another little reminder ♡
+    </button>
+  </div>
+
+</section>
+
+<!-- MOOD SECTION -->
+
+<section id="mood">
+
+  <p class="small-title">It's okay to feel</p>
+  <h2>How are you feeling today?</h2>
+
+  <p class="subtitle">
+    You don't have to pretend here.
+    Pick whatever feels closest to your heart.
+  </p>
+
+  <div class="moods">
+    <button onclick="showMood('happy')">😊 Happy</button>
+    <button onclick="showMood('sad')">🥺 Sad</button>
+    <button onclick="showMood('lonely')">🌙 Lonely</button>
+    <button onclick="showMood('overthinking')">🫠 Overthinking</button>
+    <button onclick="showMood('tired')">😔 Tired</button>
+  </div>
+
+  <div class="card">
+    <div class="mood-result" id="moodResult">
+      Whatever you're feeling, it's okay. ♡
+    </div>
+  </div>
+
+</section>
+
+<!-- SELF LOVE -->
+
+<section id="selflove">
+
+  <p class="small-title">A reminder from me</p>
+  <h2>Don't forget yourself, Aaru 🌸</h2>
+
+  <div class="card">
+    <p>
+      You don't have to be perfect to be loved.
+      You don't have to be cheerful all the time.
+      You don't have to hide your feelings just
+      because you're afraid someone won't understand.
+    </p>
+
+    <br>
+
+    <p>
+      You're allowed to have bad days,
+      to take breaks, to cry, to start again
+      and to put yourself first sometimes.
+    </p>
+
+    <br>
+
+    <p>
+      Please remember that you're a person too,
+      and your feelings deserve care.
+    </p>
+  </div>
+
+</section>
+
+<!-- BUCKET LIST -->
+
+<section id="bucket">
+
+  <p class="small-title">Little things to look forward to</p>
+  <h2>Life has more to offer 🦋</h2>
+
+  <p class="subtitle">
+    A tiny list of things I hope you get to experience.
+    Tick them whenever you do!
+  </p>
+
+  <div class="card bucket">
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Watch a beautiful sunset 🌅</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Buy yourself flowers 💐</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Try your favourite dessert 🍰</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Dance to your favourite song 🎶</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Take yourself somewhere nice 🌷</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Laugh until your stomach hurts 😂</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Discover a new favourite movie 🎬</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>Have a completely carefree day ☀️</span>
+    </label>
+
+  </div>
+
+</section>
+
+<!-- PERSONAL LETTER -->
+
+<section id="letter">
+
+  <p class="small-title">One last thing</p>
+  <h2>A little letter for you 💌</h2>
+
+  <div class="card">
+
+    <p style="margin-bottom:20px">
+      I saved something here for you.
+      Open it whenever you feel like reading.
+    </p>
+
+    <button onclick="openLetter()" id="letterBtn">
+      Open your letter ♡
+    </button>
+
+    <div id="letterContent" class="letter hidden">
+
+Hey Aaru, ❤️
+
+I know life hasn't been very kind to you lately,
+and maybe there are things you keep inside
+because you don't know whom to tell.
+
+I just want you to know that you don't have
+to pretend to be okay all the time.
+
+I know we haven't known each other for long,
+but I'm genuinely glad I met you.
+You're a sweet little soul, and I hope you
+never let the sadness around you make you
+forget how special you are.
+
+Please take care of yourself, okay?
+Give yourself time, smile a little more,
+and don't be too hard on yourself.
+
+And whenever life feels a little too heavy,
+I hope this tiny corner reminds you that
+someone out here genuinely wishes to see
+you happy.
+
+You deserve good days too, Aaru.
+Never forget that. 🌷
+
+— Your online friend ♡
+
+    </div>
+
+  </div>
+
+  <div class="final">
+    <div class="flower">🌸</div>
+
+    <h2>You matter, Aaru.</h2>
+
+    <p style="margin-top:15px">
+      Your story isn't over.
+      There are still so many beautiful
+      moments waiting for you.
+    </p>
+
+    <p style="margin-top:25px;color:#b47791">
+      Made with care, just for you ♡
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  A tiny place on the internet, made for Aaru. 🌷
+  <p style="margin-top:10px">
+    Take care of yourself, always. ♡
+  </p>
+</footer>
+
+<script>
+
+// Scroll to a section
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+// Random little messages
+
+const messages = [
+  "You deserve good things, Aaru. Even on the days you forget that. ♡",
+  "Please don't be so hard on yourself. You're trying, and that matters.",
+  "Some days all you need is a little rest. It's okay.",
+  "I hope something unexpectedly beautiful happens to you today. 🌷",
+  "You don't need to have everything figured out right now.",
+  "Your feelings matter, even the ones you cannot explain.",
+  "One difficult chapter doesn't define your whole story. 🦋",
+  "I hope you find a reason to smile today. And if not, tomorrow is another chance."
+];
+
+function newMessage() {
+  let msg = messages[Math.floor(Math.random()*messages.length)];
+
+  document.getElementById('daily').innerText = msg;
+}
+
+// Mood messages
+
+const moods = {
+  happy:
+  "Awww, that's lovely! I hope you have a thousand more days like this. Keep that smile. ☀️",
+
+  sad:
+  "Hey, it's okay. You don't have to fix everything right now. Take a breath, get comfortable and be gentle with yourself. ❤️",
+
+  lonely:
+  "Feeling lonely can be really difficult. But it doesn't mean you're unimportant or unworthy of connection. You deserve people who listen and understand. 🌙",
+
+  overthinking:
+  "Hey, slow down a little. You don't have to solve every problem tonight. Take one breath at a time. Not every thought deserves your energy. 🦋",
+
+  tired:
+  "You've done enough for today. Give yourself permission to rest. You deserve a break too. 🌸"
+};
+
+function showMood(mood) {
+  document.getElementById('moodResult').innerText = moods[mood];
+}
+
+// Letter reveal
+
+function openLetter() {
+  const letter = document.getElementById('letterContent');
+  const button = document.getElementById('letterBtn');
+
+  letter.classList.toggle('hidden');
+
+  button.innerText = letter.classList.contains('hidden')
+    ? "Open your letter ♡"
+    : "Close your letter ♡";
+}
+
+// Floating hearts and flowers
+
+const decorations = ["♡","🌸","✿","💕","🦋"];
+
+function createDecoration() {
+  const item = document.createElement('div');
+
+  item.className = 'floating';
+  item.innerText =
+    decorations[Math.floor(Math.random()*decorations.length)];
+
+  item.style.left = Math.random()*100 + 'vw';
+  item.style.bottom = '-30px';
+  item.style.fontSize = (14+Math.random()*15)+'px';
+  item.style.animationDuration = (7+Math.random()*6)+'s';
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 14000);
+}
+
+setInterval(createDecoration, 1100);
+
+</script>
+
+</body>
+</html>
